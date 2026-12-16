@@ -1,0 +1,8 @@
+{
+  "appId": "com.maplite.foto",
+  "appName": "Map Lite",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}
