@@ -1,0 +1,8 @@
+nama-repo/
+├── www/
+│   └── index.html          <-- Masukkan file HTML kamu di sini (ubah namanya jadi index.html)
+├── package.json
+├── capacitor.config.json
+└── .github/
+    └── workflows/
+        └── build-apk.yml
