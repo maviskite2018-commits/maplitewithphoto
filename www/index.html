@@ -51,12 +51,12 @@
     }
 
     .maplite-top-gradient {
-      background: linear-gradient(135deg, rgba(15, 18, 22, 0.85) 0%, rgba(15, 18, 22, 0.55) 55%, rgba(15, 18, 22, 0) 100%);
+      background: linear-gradient(135deg, rgba(15, 18, 22, 0.72) 0%, rgba(15, 18, 22, 0.42) 55%, rgba(15, 18, 22, 0) 100%);
     }
     .maplite-bottom-panel {
-      background: linear-gradient(180deg, rgba(17, 20, 24, 0.82) 0%, rgba(12, 15, 18, 0.94) 100%);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
+      background: linear-gradient(180deg, rgba(17, 20, 24, 0.42) 0%, rgba(12, 15, 18, 0.62) 100%);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
     }
 
     @keyframes cameraFlash {
@@ -145,8 +145,8 @@
             </button>
           </div>
 
-          <!-- Panel Bawah: Peta Satelit Mini + Informasi GPS -->
-          <div class="absolute bottom-0 inset-x-0 z-20 maplite-bottom-panel p-3 sm:p-3.5 border-t border-white/10">
+          <!-- Panel Bawah: Peta Satelit Mini + Informasi GPS (Lebih Transparan) -->
+          <div class="absolute bottom-0 inset-x-0 z-20 maplite-bottom-panel p-3 sm:p-3.5 border-t border-white/15">
             <div class="flex items-stretch gap-3 sm:gap-3.5">
 
               <!-- Kiri: Peta Satelit Mini -->
@@ -176,7 +176,7 @@
               </div>
 
               <!-- Kanan: Metadata Lokasi, Koordinat, Tanggal, Waktu -->
-              <div class="flex-1 min-w-0 flex flex-col justify-between gap-1.5 pr-8 sm:pr-10 text-left">
+              <div class="flex-1 min-w-0 flex flex-col justify-between gap-1.5 pr-8 sm:pr-10 text-left drop-shadow-[0_1px_2px_rgba(0,0,0,0.85)]">
 
                 <!-- Alamat -->
                 <div class="flex items-start gap-2">
@@ -185,7 +185,7 @@
                   </svg>
                   <div class="min-w-0">
                     <div class="text-[10px] sm:text-[11px] font-bold text-white leading-tight">Alamat</div>
-                    <div id="stampAddress" class="text-[10px] sm:text-[11px] text-slate-200 leading-snug line-clamp-3 break-words">
+                    <div id="stampAddress" class="text-[10px] sm:text-[11px] text-slate-100 leading-snug line-clamp-3 break-words">
                       Mendeteksi alamat otomatis dari GPS...
                     </div>
                   </div>
@@ -200,7 +200,7 @@
                   </svg>
                   <div class="min-w-0">
                     <div class="text-[10px] sm:text-[11px] font-bold text-white leading-tight">Koordinat GPS</div>
-                    <div class="text-[10px] sm:text-[11px] text-slate-200 leading-tight font-mono">
+                    <div class="text-[10px] sm:text-[11px] text-slate-100 leading-tight font-mono">
                       <div>Lat &nbsp;<span id="stampLat">-0.880742</span></div>
                       <div>Long <span id="stampLng">100.351278</span></div>
                     </div>
@@ -216,7 +216,7 @@
                     </svg>
                     <div class="leading-tight">
                       <div class="text-[10px] font-bold text-white">Tanggal</div>
-                      <div id="stampDate" class="text-[10px] sm:text-[11px] text-slate-200">16 Desember 2026</div>
+                      <div id="stampDate" class="text-[10px] sm:text-[11px] text-slate-100">16 Desember 2026</div>
                     </div>
                   </div>
 
@@ -227,7 +227,7 @@
                     </svg>
                     <div class="leading-tight">
                       <div class="text-[10px] font-bold text-white">Waktu</div>
-                      <div id="stampTime" class="text-[10px] sm:text-[11px] text-slate-200">16:48 WIB</div>
+                      <div id="stampTime" class="text-[10px] sm:text-[11px] text-slate-100">16:48 WIB</div>
                     </div>
                   </div>
                 </div>
@@ -236,7 +236,7 @@
             </div>
 
             <!-- Tombol Simpan Mengambang Kanan Bawah -->
-            <button id="btnFloatingDownload" type="button" class="absolute bottom-3 right-3 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-slate-900/85 hover:bg-yellow-400 hover:text-slate-950 text-white border border-white/20 shadow-lg flex items-center justify-center transition active:scale-95" title="Simpan Foto ke Galeri">
+            <button id="btnFloatingDownload" type="button" class="absolute bottom-3 right-3 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-slate-900/65 hover:bg-yellow-400 hover:text-slate-950 text-white border border-white/25 shadow-lg flex items-center justify-center transition active:scale-95" title="Simpan Foto ke Galeri">
               <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3" />
               </svg>
@@ -409,7 +409,6 @@
     // 4. FUNGSI SIMPAN KE GALERI ANDROID (NATIVE BRIDGE + FALLBACK BROWSER)
     // =========================================================================
     function saveImageToGallery(dataUrl, filename) {
-      // Jika berjalan di dalam APK Android (Bridge MediaStore aktif)
       if (window.AndroidGallery && typeof window.AndroidGallery.saveImage === 'function') {
         try {
           const result = window.AndroidGallery.saveImage(dataUrl, filename);
@@ -427,7 +426,6 @@
         }
       }
 
-      // Fallback jika dibuka lewat browser biasa (Chrome/Desktop)
       try {
         const link = document.createElement('a');
         link.href = dataUrl;
@@ -918,8 +916,8 @@
 
         // 2. Overlay Header Kiri Atas
         const headerGrad = ctx.createLinearGradient(0, 0, 460, 150);
-        headerGrad.addColorStop(0, 'rgba(15, 18, 22, 0.88)');
-        headerGrad.addColorStop(0.65, 'rgba(15, 18, 22, 0.55)');
+        headerGrad.addColorStop(0, 'rgba(15, 18, 22, 0.72)');
+        headerGrad.addColorStop(0.65, 'rgba(15, 18, 22, 0.42)');
         headerGrad.addColorStop(1, 'rgba(15, 18, 22, 0)');
         ctx.fillStyle = headerGrad;
         ctx.beginPath();
@@ -932,6 +930,9 @@
 
         drawPinIcon(ctx, 26, 24, 72, '#FACC15');
 
+        ctx.save();
+        ctx.shadowColor = 'rgba(0, 0, 0, 0.75)';
+        ctx.shadowBlur = 4;
         ctx.fillStyle = '#FFFFFF';
         ctx.font = '800 42px Inter, sans-serif';
         ctx.textAlign = 'left';
@@ -941,17 +942,18 @@
         ctx.fillStyle = '#E2E8F0';
         ctx.font = '500 22px Inter, sans-serif';
         ctx.fillText(state.subtitle || 'Foto dengan Lokasi', 110, 74);
+        ctx.restore();
 
-        // 3. Panel Bawah Gelap
+        // 3. Panel Bawah Gelap (Lebih Transparan)
         const panelH = 350;
         const panelY = targetH - panelH;
         const panelGrad = ctx.createLinearGradient(0, panelY, 0, targetH);
-        panelGrad.addColorStop(0, 'rgba(17, 20, 24, 0.84)');
-        panelGrad.addColorStop(1, 'rgba(10, 13, 16, 0.96)');
+        panelGrad.addColorStop(0, 'rgba(17, 20, 24, 0.42)');
+        panelGrad.addColorStop(1, 'rgba(10, 13, 16, 0.62)');
         ctx.fillStyle = panelGrad;
         ctx.fillRect(0, panelY, targetW, panelH);
 
-        ctx.fillStyle = 'rgba(255, 255, 255, 0.14)';
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.18)';
         ctx.fillRect(0, panelY, targetW, 2);
 
         // 4. Peta Satelit Mini
@@ -1026,7 +1028,12 @@
         ctx.roundRect(mapX, mapY, mapSize, mapSize, 20);
         ctx.stroke();
 
-        // 5. Metadata Kanan
+        // 5. Metadata Kanan (dengan bayangan halus agar tetap jelas di layer transparan)
+        ctx.save();
+        ctx.shadowColor = 'rgba(0, 0, 0, 0.85)';
+        ctx.shadowBlur = 5;
+        ctx.shadowOffsetY = 1;
+
         const infoX = mapX + mapSize + 36;
         const textX = infoX + 42;
         const maxTextW = targetW - textX - 36;
@@ -1038,7 +1045,7 @@
         ctx.fillText('Alamat', textX, curY);
         curY += 30;
 
-        ctx.fillStyle = '#E2E8F0';
+        ctx.fillStyle = '#F1F5F9';
         ctx.font = '400 21px Inter, sans-serif';
         const addrLines = wrapText(ctx, state.address || '-', maxTextW, 3);
         addrLines.forEach((line) => {
@@ -1054,7 +1061,7 @@
         ctx.fillText('Koordinat GPS', textX, curY);
         curY += 30;
 
-        ctx.fillStyle = '#E2E8F0';
+        ctx.fillStyle = '#F1F5F9';
         ctx.font = '500 21px ui-monospace, SFMono-Regular, Menlo, monospace';
         ctx.fillText(`Lat   ${Number(state.lat).toFixed(6)}`, textX, curY);
         curY += 27;
@@ -1067,7 +1074,7 @@
         ctx.fillStyle = '#FFFFFF';
         ctx.font = '700 21px Inter, sans-serif';
         ctx.fillText('Tanggal', textX, curY);
-        ctx.fillStyle = '#E2E8F0';
+        ctx.fillStyle = '#F1F5F9';
         ctx.font = '400 21px Inter, sans-serif';
         ctx.fillText(dateStr, textX + 115, curY);
 
@@ -1077,9 +1084,11 @@
         ctx.fillStyle = '#FFFFFF';
         ctx.font = '700 21px Inter, sans-serif';
         ctx.fillText('Waktu', textX, curY);
-        ctx.fillStyle = '#E2E8F0';
+        ctx.fillStyle = '#F1F5F9';
         ctx.font = '400 21px Inter, sans-serif';
         ctx.fillText(timeStr, textX + 115, curY);
+
+        ctx.restore();
 
         // 6. Simpan ke Galeri Android / Unduh
         const dataUrl = canvas.toDataURL('image/jpeg', 0.93);
